@@ -19,9 +19,6 @@ Contenido
    :maxdepth: 2
    :caption: Contents:
 
-   pruebas realizadas
-   funcionamiento
-
 .. toctree::
    :maxdepth: 2
    :caption: Módulos
