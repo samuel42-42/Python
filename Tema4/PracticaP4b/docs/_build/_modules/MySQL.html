@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+
+<html lang="es" data-content_root="../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MySQL &#8212; documentación de P4b - 1.0</title>
+    
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/scrolls.css?v=6d7452d6" />
+    <link rel="stylesheet" href="_static/print.css" type="text/css" />
+    
+    <script src="../_static/documentation_options.js?v=4936afed"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/translations.js?v=f85f4cfb"></script>
+    <script src="../_static/theme_extras.js"></script>
+    <link rel="index" title="Índice" href="../genindex.html" />
+    <link rel="search" title="Búsqueda" href="../search.html" /> 
+  </head><body>
+    <div id="content">
+      <div class="header">
+        <h1 class="heading"><a href="../index.html"
+          title="back to the documentation overview"><span>MySQL</span></a></h1>
+      </div>
+      <div class="relnav" role="navigation" aria-label="Related">
+        <a href="#">MySQL</a>
+      </div>
+      <div id="contentwrapper">
+        <div role="main">
+        
+  <h1>Código fuente para MySQL</h1><div class="highlight"><pre>
+<span></span><span class="kn">import</span><span class="w"> </span><span class="nn">mysql.connector</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">mysql.connector.errors</span><span class="w"> </span><span class="kn">import</span> <span class="n">Error</span>
+
+
+<div class="viewcode-block" id="conexionDB">
+<a class="viewcode-back" href="../MySQL.html#MySQL.conexionDB">[documentos]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">conexionDB</span><span class="p">():</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    El método conexionDB abre la conexión con la DB, pero nunca la cierra,</span>
+<span class="sd">    de eso se encargan los métodos que usan la conexión.</span>
+<span class="sd">    """</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">conexion</span> <span class="o">=</span> <span class="n">mysql</span><span class="o">.</span><span class="n">connector</span><span class="o">.</span><span class="n">connect</span><span class="p">(</span><span class="n">host</span><span class="o">=</span><span class="s2">"localhost"</span><span class="p">,</span>
+                                           <span class="n">port</span><span class="o">=</span><span class="mi">3306</span><span class="p">,</span>
+                                           <span class="n">user</span><span class="o">=</span><span class="s2">"userDAM2"</span><span class="p">,</span>
+                                           <span class="n">password</span><span class="o">=</span><span class="s2">"RealOviedo"</span><span class="p">,</span>
+                                           <span class="n">database</span><span class="o">=</span><span class="s2">"instituto"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">conexion</span>
+    <span class="k">except</span> <span class="n">Error</span> <span class="k">as</span> <span class="n">problemaConexion</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Error </span><span class="si">{</span><span class="n">problemaConexion</span><span class="o">.</span><span class="n">errno</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">problemaConexion</span><span class="o">.</span><span class="n">msg</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"SQLState: </span><span class="si">{</span><span class="n">problemaConexion</span><span class="o">.</span><span class="n">sqlstate</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span></div>
+
+
+
+
+<div class="viewcode-block" id="consultaSingular">
+<a class="viewcode-back" href="../MySQL.html#MySQL.consultaSingular">[documentos]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">consultaSingular</span><span class="p">(</span><span class="n">conexion</span><span class="p">,</span> <span class="n">consulta</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    El método consultaSingular es para las consultas de un único resultado,</span>
+<span class="sd">    es casi idéntico al método consultaTotal, pero se hace para facilitar el entendimiento</span>
+<span class="sd">    del programa en las clases que usen los métodos de consultas</span>
+<span class="sd">    """</span>
+    <span class="k">global</span> <span class="n">cursor</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">conexion</span><span class="o">.</span><span class="n">is_connected</span><span class="p">():</span>
+            <span class="n">cursor</span> <span class="o">=</span> <span class="n">conexion</span><span class="o">.</span><span class="n">cursor</span><span class="p">()</span>
+            <span class="n">cursor</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="n">consulta</span><span class="p">)</span>
+            <span class="n">fila</span> <span class="o">=</span> <span class="n">cursor</span><span class="o">.</span><span class="n">fetchone</span><span class="p">()</span>
+            <span class="k">if</span> <span class="n">fila</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="nb">print</span><span class="p">(</span><span class="s2">"Sin resultados"</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">return</span> <span class="n">fila</span>
+    <span class="k">except</span> <span class="n">Error</span> <span class="k">as</span> <span class="n">problemaConsulta</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Error </span><span class="si">{</span><span class="n">problemaConsulta</span><span class="o">.</span><span class="n">errno</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">problemaConsulta</span><span class="o">.</span><span class="n">msg</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"SQLState: </span><span class="si">{</span><span class="n">problemaConsulta</span><span class="o">.</span><span class="n">sqlstate</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">finally</span><span class="p">:</span>
+        <span class="k">if</span> <span class="s2">"cursor"</span> <span class="ow">in</span> <span class="nb">locals</span><span class="p">():</span>
+            <span class="n">cursor</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+        <span class="k">if</span> <span class="s2">"conexion"</span> <span class="ow">in</span> <span class="nb">locals</span><span class="p">()</span> <span class="ow">and</span> <span class="n">conexion</span><span class="o">.</span><span class="n">is_connected</span><span class="p">():</span>
+            <span class="n">conexion</span><span class="o">.</span><span class="n">close</span><span class="p">()</span></div>
+
+
+
+<div class="viewcode-block" id="consultaTotal">
+<a class="viewcode-back" href="../MySQL.html#MySQL.consultaTotal">[documentos]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">consultaTotal</span><span class="p">(</span><span class="n">conexion</span><span class="p">,</span><span class="n">consulta</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    El método consultaTotal es para las consultas de múltiples resultados,</span>
+<span class="sd">    comparte muchas similitudes con el método consultaSingular.</span>
+<span class="sd">    """</span>
+    <span class="k">global</span> <span class="n">cursor</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">conexion</span><span class="o">.</span><span class="n">is_connected</span><span class="p">():</span>
+            <span class="n">resultados</span> <span class="o">=</span> <span class="kc">False</span>
+            <span class="n">count</span> <span class="o">=</span> <span class="mi">0</span>
+            <span class="n">cursor</span> <span class="o">=</span> <span class="n">conexion</span><span class="o">.</span><span class="n">cursor</span><span class="p">()</span>
+            <span class="n">cursor</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="n">consulta</span><span class="p">)</span>
+            <span class="n">filas</span> <span class="o">=</span> <span class="n">cursor</span><span class="o">.</span><span class="n">fetchall</span><span class="p">()</span>
+            <span class="k">for</span> <span class="n">fila</span> <span class="ow">in</span> <span class="n">filas</span><span class="p">:</span>
+                <span class="nb">print</span><span class="p">(</span><span class="n">fila</span><span class="p">)</span>
+                <span class="n">count</span> <span class="o">=</span> <span class="n">count</span> <span class="o">+</span> <span class="mi">1</span>
+                <span class="n">resultados</span> <span class="o">=</span> <span class="kc">True</span>
+            <span class="k">if</span> <span class="n">resultados</span> <span class="ow">is</span> <span class="kc">False</span><span class="p">:</span>
+                <span class="nb">print</span><span class="p">(</span><span class="s2">"Sin resultados."</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">count</span><span class="si">}</span><span class="s2"> resultados."</span><span class="p">)</span>
+            <span class="k">return</span> <span class="n">filas</span>
+    <span class="k">except</span> <span class="n">Error</span> <span class="k">as</span> <span class="n">problemaConsulta</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Error </span><span class="si">{</span><span class="n">problemaConsulta</span><span class="o">.</span><span class="n">errno</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">problemaConsulta</span><span class="o">.</span><span class="n">msg</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"SQLState: </span><span class="si">{</span><span class="n">problemaConsulta</span><span class="o">.</span><span class="n">sqlstate</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">finally</span><span class="p">:</span>
+        <span class="k">if</span> <span class="s2">"cursor"</span> <span class="ow">in</span> <span class="nb">locals</span><span class="p">():</span>
+            <span class="n">cursor</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+        <span class="k">if</span> <span class="s2">"conexion"</span> <span class="ow">in</span> <span class="nb">locals</span><span class="p">()</span> <span class="ow">and</span> <span class="n">conexion</span><span class="o">.</span><span class="n">is_connected</span><span class="p">():</span>
+            <span class="n">conexion</span><span class="o">.</span><span class="n">close</span><span class="p">()</span></div>
+
+
+
+
+<div class="viewcode-block" id="DMLFila">
+<a class="viewcode-back" href="../MySQL.html#MySQL.DMLFila">[documentos]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">DMLFila</span><span class="p">(</span><span class="n">conexion</span><span class="p">,</span><span class="n">sql</span><span class="p">,</span> <span class="n">parametros</span><span class="p">,</span> <span class="n">tipo</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    El método DMLFila es un método que hace uso del DML de MySql</span>
+<span class="sd">    para integrar, eliminar o modificar los datos deseados especificados en los parámetros obligatorios del método.</span>
+<span class="sd">    Inicia una transacción para hacer el DML seguro, si sucede algún problema antes de hacer commit,</span>
+<span class="sd">    se cancelará la transacción, se hará rollback y no se realizará ningún cambio en la BBDD.</span>
+
+<span class="sd">    :param conexion: Conexion con la base de datos.</span>
+<span class="sd">    :param sql: Sentencia DML.</span>
+<span class="sd">    :param parametros: Parámetros que requiera la sentencia DML.</span>
+<span class="sd">    :param tipo: Tipo de sentencia DML (INSERT, UPDATE, DELETE)</span>
+<span class="sd">    """</span>
+    <span class="k">global</span> <span class="n">cursor</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">conexion</span><span class="o">.</span><span class="n">is_connected</span><span class="p">():</span>
+            <span class="n">conexion</span><span class="o">.</span><span class="n">start_transaction</span><span class="p">()</span>
+            <span class="n">cursor</span> <span class="o">=</span> <span class="n">conexion</span><span class="o">.</span><span class="n">cursor</span><span class="p">()</span>
+            <span class="n">fila</span> <span class="o">=</span> <span class="n">cursor</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="n">sql</span><span class="p">,</span><span class="n">parametros</span><span class="p">)</span>
+            <span class="n">conexion</span><span class="o">.</span><span class="n">commit</span><span class="p">()</span>
+
+            <span class="k">if</span> <span class="n">tipo</span> <span class="o">==</span> <span class="s2">"INSERT"</span><span class="p">:</span>
+                <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Se han añadido con éxito los datos"</span><span class="p">)</span>
+            <span class="k">elif</span> <span class="n">tipo</span> <span class="o">==</span> <span class="s2">"UPDATE"</span><span class="p">:</span>
+                <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Datos actualizados correctamente"</span><span class="p">)</span>
+            <span class="k">elif</span> <span class="n">tipo</span> <span class="o">==</span> <span class="s2">"DELETE"</span><span class="p">:</span>
+                <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Los datos se han eliminado correctamente"</span><span class="p">)</span>
+            <span class="k">return</span> <span class="kc">True</span>
+    <span class="k">except</span> <span class="n">Error</span> <span class="k">as</span> <span class="n">problemaAdicionFila</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">tipo</span> <span class="o">==</span> <span class="s2">"INSERT"</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">"Ha ocurrido un error al intentar realizar la inserción de datos, no se han añadido los datos a la base de datos."</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="n">tipo</span> <span class="o">==</span> <span class="s2">"UPDATE"</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">"Ha ocurrido un error al intentar actualizar los datos, no se han hecho cambios en la base de datos."</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="n">tipo</span> <span class="o">==</span> <span class="s2">"DELETE"</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Ha ocurrido un error al intentar borrar los datos, no se han borrado los datos de la base de datos."</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Error </span><span class="si">{</span><span class="n">problemaAdicionFila</span><span class="o">.</span><span class="n">errno</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">problemaAdicionFila</span><span class="o">.</span><span class="n">msg</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"SQLState: </span><span class="si">{</span><span class="n">problemaAdicionFila</span><span class="o">.</span><span class="n">sqlstate</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">conexion</span><span class="o">.</span><span class="n">in_transaction</span><span class="p">:</span>
+            <span class="n">conexion</span><span class="o">.</span><span class="n">rollback</span><span class="p">()</span>
+        <span class="k">return</span> <span class="kc">False</span>
+    <span class="k">finally</span><span class="p">:</span>
+        <span class="k">if</span> <span class="s2">"cursor"</span> <span class="ow">in</span> <span class="nb">locals</span><span class="p">():</span>
+            <span class="n">cursor</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+        <span class="k">if</span> <span class="s2">"conexion"</span> <span class="ow">in</span> <span class="nb">locals</span><span class="p">()</span> <span class="ow">and</span> <span class="n">conexion</span><span class="o">.</span><span class="n">is_connected</span><span class="p">():</span>
+            <span class="n">conexion</span><span class="o">.</span><span class="n">close</span><span class="p">()</span></div>
+
+</pre></div>
+
+        </div>
+      </div>
+    </div>
+
+    <div class="footer" role="contentinfo">
+    &#169; Copyright 2026, Samuel.
+      Creado usando <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.
+    </div>
+  </body>
+</html>
