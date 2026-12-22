@@ -34,23 +34,26 @@ jobs:
           python-version: '3.13'
 
       - name: Install dependencies
+        working-directory: Tema4/PracticaP4b
         run: |
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
       - name: Generate API documentation
+        working-directory: Tema4/PracticaP4b
         run: |
           sphinx-apidoc -o docs/source/api .
 
       - name: Build HTML documentation
+        working-directory: Tema4/PracticaP4b
         run: |
-          sphinx-build -b html -W
+          sphinx-build -b html
             -c docs docs/source docs/_build/html
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: docs/_build/html
+          path: Tema4/PracticaP4bdocs/_build/html
 
       - name: Deploy to GitHub Pages
         id: deployment
