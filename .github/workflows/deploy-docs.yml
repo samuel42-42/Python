@@ -47,8 +47,7 @@ jobs:
       - name: Build HTML documentation
         working-directory: Tema4/PracticaP4b
         run: |
-          sphinx-build -b html
-            -c docs docs/source docs/_build/html
+          sphinx-build -b html -c docs docs/source docs/_build/html
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
