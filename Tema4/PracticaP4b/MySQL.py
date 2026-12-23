@@ -33,6 +33,7 @@ def consultaSingular(conexion, consulta):
 
     :param conexion: Conexión con la base de datos
     :param consulta: El query SQL a ejecutar para realizar la consulta
+    :return resultado: El resultado extraído de la consulta de valor único
     """
     global cursor
     try:
@@ -61,6 +62,7 @@ def consultaTotal(conexion,consulta, mostrar):
 
     :param conexion: Conexión con la base de datos
     :param consulta: El query SQL a ejecutar para realizar la consulta
+    :return resultados: Los resultados extarídos de la consulta múltiple
     """
     global cursor
     try:
@@ -101,7 +103,8 @@ def DMLFila(conexion,sql, parametros, tipo):
     :param conexion: Conexión con la base de datos.
     :param sql: Sentencia DML.
     :param parametros: Parámetros que requiera la sentencia DML.
-    :param tipo: Tipo de sentencia DML (INSERT, UPDATE, DELETE)
+    :param tipo: Tipo de sentencia DML (INSERT, UPDATE, DELETE).
+    :return exito: Devuelve si la sentencia DML se ha realizado con éxito en la BD.
     """
     global cursor
     try:

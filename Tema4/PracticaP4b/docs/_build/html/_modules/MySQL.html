@@ -110,6 +110,7 @@
 
 <span class="sd">    :param conexion: Conexión con la base de datos</span>
 <span class="sd">    :param consulta: El query SQL a ejecutar para realizar la consulta</span>
+<span class="sd">    :return resultado: El resultado extraído de la consulta de valor único</span>
 <span class="sd">    """</span>
     <span class="k">global</span> <span class="n">cursor</span>
     <span class="k">try</span><span class="p">:</span>
@@ -141,6 +142,7 @@
 
 <span class="sd">    :param conexion: Conexión con la base de datos</span>
 <span class="sd">    :param consulta: El query SQL a ejecutar para realizar la consulta</span>
+<span class="sd">    :return resultados: Los resultados extarídos de la consulta múltiple</span>
 <span class="sd">    """</span>
     <span class="k">global</span> <span class="n">cursor</span>
     <span class="k">try</span><span class="p">:</span>
@@ -184,7 +186,8 @@
 <span class="sd">    :param conexion: Conexión con la base de datos.</span>
 <span class="sd">    :param sql: Sentencia DML.</span>
 <span class="sd">    :param parametros: Parámetros que requiera la sentencia DML.</span>
-<span class="sd">    :param tipo: Tipo de sentencia DML (INSERT, UPDATE, DELETE)</span>
+<span class="sd">    :param tipo: Tipo de sentencia DML (INSERT, UPDATE, DELETE).</span>
+<span class="sd">    :return exito: Devuelve si la sentencia DML se ha realizado con éxito en la BD.</span>
 <span class="sd">    """</span>
     <span class="k">global</span> <span class="n">cursor</span>
     <span class="k">try</span><span class="p">:</span>

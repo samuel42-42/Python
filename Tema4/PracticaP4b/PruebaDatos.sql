@@ -1,3 +1,8 @@
+-- ==========================================
+-- EJECUTAR EL ARCHIVO SQL ENTERO DE UNA VEZ
+-- YA CUENTA CON TODO LO NECESARIO PARA LA BD
+-- ==========================================
+
 DROP DATABASE IF EXISTS instituto;
 
 CREATE DATABASE IF NOT EXISTS instituto
@@ -20,7 +25,7 @@ CREATE TABLE alumnos (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 INSERT INTO alumnos (ID, Nombre, Apellidos, Correo, Curso) VALUES
-(1, 'Profesor', NULL, 'jizquierdocuadrado@educa.madrid.org', 2),
+(1, 'Jesús', 'Izquierdo', 'jizquierdocuadrado@educa.madrid.org', 2),
 (2, 'Samuel', 'Alonso', 'samuel.alonso22@educa.madrid.org', 2),
 (3, 'Jonanghel', 'Barrera', 'jbarrerarodriguez@educa.madrid.org', 2),
 (4, 'Nabl', 'Ben', 'alejandro.ben@educa.madrid.org', 2),

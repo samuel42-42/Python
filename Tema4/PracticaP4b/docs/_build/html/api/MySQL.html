@@ -20,7 +20,7 @@
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Índice" href="../genindex.html" />
     <link rel="search" title="Búsqueda" href="../search.html" />
-    <link rel="prev" title="ModificarNotas module" href="ModificarNotas.html" /> 
+    <link rel="prev" title="MostrarNotas module" href="MostrarNotas.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -49,6 +49,7 @@
 <li class="toctree-l2"><a class="reference internal" href="BajaAlumno.html">BajaAlumno module</a></li>
 <li class="toctree-l2"><a class="reference internal" href="InstitutoDB.html">InstitutoDB module</a></li>
 <li class="toctree-l2"><a class="reference internal" href="ModificarNotas.html">ModificarNotas module</a></li>
+<li class="toctree-l2"><a class="reference internal" href="MostrarNotas.html">MostrarNotas module</a></li>
 <li class="toctree-l2 current"><a class="current reference internal" href="#">MySQL module</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="#MySQL.DMLFila"><code class="docutils literal notranslate"><span class="pre">DMLFila()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="#MySQL.conexionDB"><code class="docutils literal notranslate"><span class="pre">conexionDB()</span></code></a></li>
@@ -102,8 +103,11 @@ se cancelará la transacción, se hará rollback y no se realizará ningún camb
 <li><p><strong>conexion</strong> – Conexión con la base de datos.</p></li>
 <li><p><strong>sql</strong> – Sentencia DML.</p></li>
 <li><p><strong>parametros</strong> – Parámetros que requiera la sentencia DML.</p></li>
-<li><p><strong>tipo</strong> – Tipo de sentencia DML (INSERT, UPDATE, DELETE)</p></li>
+<li><p><strong>tipo</strong> – Tipo de sentencia DML (INSERT, UPDATE, DELETE).</p></li>
 </ul>
+</dd>
+<dt class="field-even">Return exito<span class="colon">:</span></dt>
+<dd class="field-even"><p>Devuelve si la sentencia DML se ha realizado con éxito en la BD.</p>
 </dd>
 </dl>
 </dd></dl>
@@ -128,6 +132,9 @@ del programa en las clases que usen los métodos de consultas.</p>
 <li><p><strong>consulta</strong> – El query SQL a ejecutar para realizar la consulta</p></li>
 </ul>
 </dd>
+<dt class="field-even">Return resultado<span class="colon">:</span></dt>
+<dd class="field-even"><p>El resultado extraído de la consulta de valor único</p>
+</dd>
 </dl>
 </dd></dl>
 
@@ -143,6 +150,9 @@ comparte muchas similitudes con el método <a class="reference internal" href="#
 <li><p><strong>consulta</strong> – El query SQL a ejecutar para realizar la consulta</p></li>
 </ul>
 </dd>
+<dt class="field-even">Return resultados<span class="colon">:</span></dt>
+<dd class="field-even"><p>Los resultados extarídos de la consulta múltiple</p>
+</dd>
 </dl>
 </dd></dl>
 
@@ -152,7 +162,7 @@ comparte muchas similitudes con el método <a class="reference internal" href="#
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Pie de página">
-        <a href="ModificarNotas.html" class="btn btn-neutral float-left" title="ModificarNotas module" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Anterior</a>
+        <a href="MostrarNotas.html" class="btn btn-neutral float-left" title="MostrarNotas module" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Anterior</a>
     </div>
 
   <hr/>
