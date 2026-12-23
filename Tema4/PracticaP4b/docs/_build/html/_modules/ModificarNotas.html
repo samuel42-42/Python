@@ -1,0 +1,216 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="es" data-content_root="../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ModificarNotas &mdash; documentación de P4b - 1.0</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=4936afed"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/translations.js?v=f85f4cfb"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Índice" href="../genindex.html" />
+    <link rel="search" title="Búsqueda" href="../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            P4b
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Buscar documentos" aria-label="Buscar documentos" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Módulos</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../api/modules.html">PracticaP4b</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">P4b</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">Código de módulo</a></li>
+      <li class="breadcrumb-item active">ModificarNotas</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Código fuente para ModificarNotas</h1><div class="highlight"><pre>
+<span></span><span class="sd">"""</span>
+<span class="sd">La clase ModificarNotas permite modificar la nota de la asignatura de un alumno</span>
+<span class="sd">de una clase concreta.</span>
+
+<span class="sd">La nota mínima es 1.0 y la máxima 10.0.</span>
+<span class="sd">"""</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">MySQL</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+
+<div class="viewcode-block" id="ejecutarModificacion">
+<a class="viewcode-back" href="../api/ModificarNotas.html#ModificarNotas.ejecutarModificacion">[documentos]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">ejecutarModificacion</span><span class="p">():</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    El método :meth:`ejecutarModificacion`, permite modificar la nota</span>
+<span class="sd">    de un módulo del alumno seleccionado. Tras cambiar una nota una vez,</span>
+<span class="sd">    se le preguntará al usuario si quiere cambiar el alumno. Cada vez</span>
+<span class="sd">    que se cambie una nota, se pregunta al usuario si quiere seguir modificando</span>
+<span class="sd">    más notas del alumno.</span>
+<span class="sd">    """</span>
+    <span class="n">datosIngresados</span> <span class="o">=</span> <span class="kc">False</span>
+
+    <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">datosIngresados</span> <span class="ow">is</span> <span class="kc">False</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">"Este es el listado de clases:"</span><span class="p">)</span>
+            <span class="n">consultaTotal</span><span class="p">(</span><span class="n">conexionDB</span><span class="p">(),</span><span class="s2">"SELECT * FROM cursos;"</span><span class="p">,</span><span class="kc">True</span><span class="p">)</span>
+
+            <span class="c1">#Obtención Curso</span>
+            <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+                <span class="k">try</span><span class="p">:</span>
+                    <span class="n">curso</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="nb">input</span><span class="p">(</span><span class="s2">"Introduce el id del curso del alumno(valor entero entre 1 y 6):"</span><span class="p">))</span>
+                    <span class="k">if</span> <span class="n">curso</span> <span class="o">&lt;</span> <span class="mi">1</span> <span class="ow">or</span> <span class="n">curso</span> <span class="o">&gt;</span> <span class="mi">6</span><span class="p">:</span>
+                        <span class="nb">print</span><span class="p">(</span><span class="s2">"El id debe tener un valor entero entre el 1 y el 6"</span><span class="p">)</span>
+                    <span class="k">else</span><span class="p">:</span>
+                        <span class="k">break</span>
+                <span class="k">except</span> <span class="ne">ValueError</span><span class="p">:</span>
+                    <span class="nb">print</span><span class="p">(</span><span class="s2">"El id del curso debe ser un número entero, del 1 al 6"</span><span class="p">)</span>
+
+            <span class="n">clase</span> <span class="o">=</span> <span class="n">consultaSingular</span><span class="p">(</span><span class="n">conexionDB</span><span class="p">(),</span><span class="sa">f</span><span class="s2">"SELECT Ciclo, numCurso FROM cursos WHERE ID = </span><span class="si">{</span><span class="n">curso</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Este es el listado de alumnos de la clase </span><span class="si">{</span><span class="n">clase</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="si">}{</span><span class="n">clase</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s2">:"</span><span class="p">)</span>
+            <span class="n">alumnos</span> <span class="o">=</span> <span class="n">consultaTotal</span><span class="p">(</span><span class="n">conexionDB</span><span class="p">(),</span><span class="sa">f</span><span class="s2">"SELECT * FROM alumnos WHERE Curso = </span><span class="si">{</span><span class="n">curso</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span><span class="kc">True</span><span class="p">)</span>
+            <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">alumnos</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+                <span class="nb">print</span><span class="p">(</span><span class="s2">"No hay alumnos, busca en otra clase"</span><span class="p">)</span>
+                <span class="k">return</span>
+
+            <span class="c1">#Obtención alumno</span>
+            <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+                <span class="k">try</span><span class="p">:</span>
+                    <span class="n">alumno</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="nb">input</span><span class="p">(</span><span class="s2">"Selecciona el ID del alumno:"</span><span class="p">))</span>
+                    <span class="n">consulta</span> <span class="o">=</span> <span class="n">consultaSingular</span><span class="p">(</span><span class="n">conexionDB</span><span class="p">(),</span><span class="sa">f</span><span class="s2">"SELECT * FROM alumnos WHERE ID = </span><span class="si">{</span><span class="n">alumno</span><span class="si">}</span><span class="s2"> AND Curso = </span><span class="si">{</span><span class="n">curso</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+                    <span class="k">if</span> <span class="n">consulta</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                        <span class="nb">print</span><span class="p">(</span><span class="s2">"No existe ese alumno en el curso, prueba de nuevo"</span><span class="p">)</span>
+                    <span class="k">else</span><span class="p">:</span>
+                        <span class="k">break</span>
+                <span class="k">except</span> <span class="ne">ValueError</span><span class="p">:</span>
+                    <span class="nb">print</span><span class="p">(</span><span class="s2">"El ID debe ser un número entero"</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">match</span> <span class="nb">input</span><span class="p">(</span><span class="s2">"¿Deseas cambiar de alumno? y/n [n]:"</span><span class="p">)</span><span class="o">.</span><span class="n">lower</span><span class="p">():</span>
+                <span class="k">case</span> <span class="s2">"y"</span><span class="p">:</span>
+                    <span class="n">datosIngresados</span> <span class="o">=</span> <span class="kc">False</span>
+                    <span class="k">continue</span>
+                <span class="k">case</span> <span class="s2">"n"</span><span class="p">:</span>
+                    <span class="nb">print</span><span class="p">(</span><span class="s2">"Se continua con el mismo alumno"</span><span class="p">)</span>
+                <span class="k">case</span><span class="w"> </span><span class="k">_</span><span class="p">:</span>
+                    <span class="nb">print</span><span class="p">(</span><span class="s2">"Se continua con el mismo alumno"</span><span class="p">)</span>
+
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Este es el listado de módulos de la clase </span><span class="si">{</span><span class="n">clase</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="si">}{</span><span class="n">clase</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s2">:"</span><span class="p">)</span>
+        <span class="n">consultaTotal</span><span class="p">(</span><span class="n">conexionDB</span><span class="p">(),</span><span class="sa">f</span><span class="s2">"SELECT * FROM modulos WHERE id_curso = </span><span class="si">{</span><span class="n">curso</span><span class="si">}</span><span class="s2">;"</span><span class="p">,</span><span class="kc">True</span><span class="p">)</span>
+
+        <span class="c1">#Obtención módulo</span>
+        <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+            <span class="k">try</span><span class="p">:</span>
+                <span class="n">modulo</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="nb">input</span><span class="p">(</span><span class="s2">"Selecciona el ID del módulo:"</span><span class="p">))</span>
+                <span class="n">consulta</span> <span class="o">=</span> <span class="n">consultaSingular</span><span class="p">(</span><span class="n">conexionDB</span><span class="p">(),</span><span class="sa">f</span><span class="s2">"SELECT * FROM modulos WHERE ID = </span><span class="si">{</span><span class="n">modulo</span><span class="si">}</span><span class="s2"> AND id_curso = </span><span class="si">{</span><span class="n">curso</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+                <span class="k">if</span> <span class="n">consulta</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                    <span class="nb">print</span><span class="p">(</span><span class="s2">"No existe ese módulo en el curso, prueba de nuevo"</span><span class="p">)</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">break</span>
+            <span class="k">except</span> <span class="ne">ValueError</span><span class="p">:</span>
+                <span class="nb">print</span><span class="p">(</span><span class="s2">"El ID debe ser un número entero"</span><span class="p">)</span>
+
+        <span class="n">nota</span> <span class="o">=</span> <span class="n">consultaSingular</span><span class="p">(</span><span class="n">conexionDB</span><span class="p">(),</span><span class="sa">f</span><span class="s2">"SELECT * FROM notas WHERE ID_Alumno = </span><span class="si">{</span><span class="n">alumno</span><span class="si">}</span><span class="s2"> AND ID_MODULO = </span><span class="si">{</span><span class="n">modulo</span><span class="si">}</span><span class="s2"> AND id_curso = </span><span class="si">{</span><span class="n">curso</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">nota</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="c1"># nota[2] hace referencia al valor de la nota de la tabla notas</span>
+            <span class="c1"># consulta[2] da el nombre corto del módulo seleccionado</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"La nota actual del módulo '</span><span class="si">{</span><span class="n">consulta</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="si">}</span><span class="s2">' no tiene un valor establecido"</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Esta es la nota actual del módulo '</span><span class="si">{</span><span class="n">consulta</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="si">}</span><span class="s2">': </span><span class="si">{</span><span class="n">nota</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+        <span class="c1">#Aplicación de la nueva nota</span>
+        <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+            <span class="k">try</span><span class="p">:</span>
+                <span class="n">notaAplicar</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="nb">input</span><span class="p">(</span><span class="s2">"Introduce la nueva nota del alumno:"</span><span class="p">))</span>
+                <span class="k">if</span> <span class="n">notaAplicar</span> <span class="o">&lt;</span> <span class="mf">1.0</span> <span class="ow">or</span> <span class="n">notaAplicar</span> <span class="o">&gt;</span> <span class="mf">10.0</span><span class="p">:</span>
+                    <span class="nb">print</span><span class="p">(</span><span class="s2">"La nota no es válida, debe ser un número entre 1 y 10"</span><span class="p">)</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">break</span>
+            <span class="k">except</span> <span class="ne">ValueError</span><span class="p">:</span>
+                <span class="nb">print</span><span class="p">(</span><span class="s2">"La nota debe ser un número"</span><span class="p">)</span>
+        <span class="c1">#Todos los parámetros son ints, 1 una nota y 3 ID (alumno, módulo, curso)</span>
+        <span class="n">exito</span> <span class="o">=</span> <span class="n">DMLFila</span><span class="p">(</span><span class="n">conexionDB</span><span class="p">(),</span><span class="sa">f</span><span class="s2">"UPDATE notas SET Nota = %s WHERE ID_Alumno = %s AND ID_Modulo = %s AND id_curso = %s;"</span><span class="p">,</span>
+                <span class="p">(</span><span class="n">notaAplicar</span><span class="p">,</span><span class="n">alumno</span><span class="p">,</span><span class="n">modulo</span><span class="p">,</span><span class="n">curso</span><span class="p">),</span><span class="s2">"UPDATE"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">exito</span> <span class="ow">is</span> <span class="kc">True</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">"Éxito al modificar la nota"</span><span class="p">)</span>
+            <span class="n">datosIngresados</span> <span class="o">=</span> <span class="kc">True</span>
+            <span class="k">match</span> <span class="nb">input</span><span class="p">(</span><span class="s2">"¿Quieres continuar con la modificación de notas de alumnos? y/n [n]:"</span><span class="p">)</span><span class="o">.</span><span class="n">lower</span><span class="p">():</span>
+                <span class="k">case</span> <span class="s2">"y"</span><span class="p">:</span>
+                    <span class="k">continue</span>
+                <span class="k">case</span> <span class="s2">"n"</span><span class="p">:</span>
+                    <span class="k">break</span>
+                <span class="k">case</span><span class="w"> </span><span class="k">_</span><span class="p">:</span>
+                    <span class="k">break</span></div>
+
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Derechos de autor 2026, Samuel.</p>
+  </div>
+
+  Compilado con <a href="https://www.sphinx-doc.org/">Sphinx</a> usando un
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">tema</a>
+    proporcionado por <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

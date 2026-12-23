@@ -20,7 +20,7 @@
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Índice" href="../genindex.html" />
     <link rel="search" title="Búsqueda" href="../search.html" />
-    <link rel="next" title="MySQL module" href="MySQL.html" />
+    <link rel="next" title="MostrarNotas module" href="MostrarNotas.html" />
     <link rel="prev" title="InstitutoDB module" href="InstitutoDB.html" /> 
 </head>
 
@@ -49,7 +49,11 @@
 <li class="toctree-l2"><a class="reference internal" href="AltaAlumno.html">AltaAlumno module</a></li>
 <li class="toctree-l2"><a class="reference internal" href="BajaAlumno.html">BajaAlumno module</a></li>
 <li class="toctree-l2"><a class="reference internal" href="InstitutoDB.html">InstitutoDB module</a></li>
-<li class="toctree-l2 current"><a class="current reference internal" href="#">ModificarNotas module</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">ModificarNotas module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#ModificarNotas.ejecutarModificacion"><code class="docutils literal notranslate"><span class="pre">ejecutarModificacion()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="MostrarNotas.html">MostrarNotas module</a></li>
 <li class="toctree-l2"><a class="reference internal" href="MySQL.html">MySQL module</a></li>
 </ul>
 </li>
@@ -82,6 +86,19 @@
              
   <section id="module-ModificarNotas">
 <span id="modificarnotas-module"></span><h1>ModificarNotas module<a class="headerlink" href="#module-ModificarNotas" title="Link to this heading"></a></h1>
+<p>La clase ModificarNotas permite modificar la nota de la asignatura de un alumno
+de una clase concreta.</p>
+<p>La nota mínima es 1.0 y la máxima 10.0.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="ModificarNotas.ejecutarModificacion">
+<span class="sig-prename descclassname"><span class="pre">ModificarNotas.</span></span><span class="sig-name descname"><span class="pre">ejecutarModificacion</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/ModificarNotas.html#ejecutarModificacion"><span class="viewcode-link"><span class="pre">[fuente]</span></span></a><a class="headerlink" href="#ModificarNotas.ejecutarModificacion" title="Link to this definition"></a></dt>
+<dd><p>El método <a class="reference internal" href="#ModificarNotas.ejecutarModificacion" title="ModificarNotas.ejecutarModificacion"><code class="xref py py-meth docutils literal notranslate"><span class="pre">ejecutarModificacion()</span></code></a>, permite modificar la nota
+de un módulo del alumno seleccionado. Tras cambiar una nota una vez,
+se le preguntará al usuario si quiere cambiar el alumno. Cada vez
+que se cambie una nota, se pregunta al usuario si quiere seguir modificando
+más notas del alumno.</p>
+</dd></dl>
+
 </section>
 
 
@@ -89,7 +106,7 @@
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Pie de página">
         <a href="InstitutoDB.html" class="btn btn-neutral float-left" title="InstitutoDB module" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Anterior</a>
-        <a href="MySQL.html" class="btn btn-neutral float-right" title="MySQL module" accesskey="n" rel="next">Siguiente <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="MostrarNotas.html" class="btn btn-neutral float-right" title="MostrarNotas module" accesskey="n" rel="next">Siguiente <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

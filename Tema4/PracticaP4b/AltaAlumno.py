@@ -1,8 +1,17 @@
+"""
+La clase AltaAlumno permite dar de alta un alumno en un curso de la base de datos.
+Añadirá por defecto 0 en las notas de todos los módulos asociados al curso del alumno.
+"""
 from MySQL import *
 
 def ejecutarAlta():
+    """
+    El método :meth:`ejecutarAlta`, pedirá los datos del alumno(Nombre, Apellido, correo, Curso)
+    y lo insertará en la base de datos.
+    Además, instanciará una nota en la tabla notas por módulo que haya en el curso.
+    """
     print("Este es el listado de clases disponibles:")
-    consultaTotal(conexionDB(), "SELECT * FROM cursos")
+    consultaTotal(conexionDB(), "SELECT * FROM cursos",True)
     while True:
         #Identifica si ya hay un alumno con nombre y apellidos igual al que se intenta introducir
         #Si la consulta da resultados, pedirá introducir los datos de nuevo porque el alumno existe en la BD
@@ -31,7 +40,7 @@ def ejecutarAlta():
     if exito is True:
         alumno = consultaSingular(conexionDB(),f"SELECT * FROM alumnos WHERE Nombre = '{nombre}' AND Apellidos = '{apellido}'")
         print("-------- Módulos del alumno --------")
-        filas = consultaTotal(conexionDB(),f"SELECT * FROM modulos where id_curso = {curso}")
+        filas = consultaTotal(conexionDB(),f"SELECT * FROM modulos where id_curso = {curso}",True)
         print("------------------------------------")
         for fila in filas:
             DMLFila(conexionDB(),f"INSERT INTO notas VALUES (%s, %s, %s, %s)",(alumno[0],fila[0],0,curso),"INSERT")

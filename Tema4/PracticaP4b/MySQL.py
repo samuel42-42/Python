@@ -1,11 +1,16 @@
+"""
+La clase MySQL es una clase auxiliar que realiza
+las consultas, DML, y conexiones de MySQL.
+"""
+
 import mysql.connector
 from mysql.connector.errors import Error
 
 
 def conexionDB():
     """
-    El método conexionDB abre la conexión con la DB, pero nunca la cierra,
-    de eso se encargan los métodos que usan la conexión.
+    El método conexionDB abre la conexión con la DB.
+    Las conexiones nunca se cierran desde este método.
     """
     try:
         conexion = mysql.connector.connect(host="localhost",
@@ -23,8 +28,11 @@ def conexionDB():
 def consultaSingular(conexion, consulta):
     """
     El método consultaSingular es para las consultas de un único resultado,
-    es casi idéntico al método consultaTotal, pero se hace para facilitar el entendimiento
-    del programa en las clases que usen los métodos de consultas
+    es casi idéntico al método :meth:`MySQL.consultaTotal`, pero se hace para facilitar el entendimiento
+    del programa en las clases que usen los métodos de consultas.
+
+    :param conexion: Conexión con la base de datos
+    :param consulta: El query SQL a ejecutar para realizar la consulta
     """
     global cursor
     try:
@@ -46,10 +54,13 @@ def consultaSingular(conexion, consulta):
             conexion.close()
 
 
-def consultaTotal(conexion,consulta):
+def consultaTotal(conexion,consulta, mostrar):
     """
     El método consultaTotal es para las consultas de múltiples resultados,
-    comparte muchas similitudes con el método consultaSingular.
+    comparte muchas similitudes con el método :meth:`MySQL.consultaSingular`.
+
+    :param conexion: Conexión con la base de datos
+    :param consulta: El query SQL a ejecutar para realizar la consulta
     """
     global cursor
     try:
@@ -59,14 +70,15 @@ def consultaTotal(conexion,consulta):
             cursor = conexion.cursor()
             cursor.execute(consulta)
             filas = cursor.fetchall()
-            for fila in filas:
-                print(fila)
-                count = count + 1
-                resultados = True
-            if resultados is False:
-                print("Sin resultados.")
-            else:
-                print(f"{count} resultados.")
+            if mostrar is True:
+                for fila in filas:
+                    print(fila)
+                    count = count + 1
+                    resultados = True
+                if resultados is False:
+                    print("Sin resultados.")
+                else:
+                    print(f"{count} resultados.")
             return filas
     except Error as problemaConsulta:
         print(f"Error {problemaConsulta.errno}: {problemaConsulta.msg}")
@@ -86,7 +98,7 @@ def DMLFila(conexion,sql, parametros, tipo):
     Inicia una transacción para hacer el DML seguro, si sucede algún problema antes de hacer commit,
     se cancelará la transacción, se hará rollback y no se realizará ningún cambio en la BBDD.
 
-    :param conexion: Conexion con la base de datos.
+    :param conexion: Conexión con la base de datos.
     :param sql: Sentencia DML.
     :param parametros: Parámetros que requiera la sentencia DML.
     :param tipo: Tipo de sentencia DML (INSERT, UPDATE, DELETE)

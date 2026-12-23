@@ -8,4 +8,5 @@ PracticaP4b
    BajaAlumno
    InstitutoDB
    ModificarNotas
+   MostrarNotas
    MySQL

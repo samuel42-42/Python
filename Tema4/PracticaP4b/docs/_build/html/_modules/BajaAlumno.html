@@ -70,15 +70,21 @@
            <div itemprop="articleBody">
              
   <h1>Código fuente para BajaAlumno</h1><div class="highlight"><pre>
-<span></span><span class="kn">from</span><span class="w"> </span><span class="nn">os</span><span class="w"> </span><span class="kn">import</span> <span class="n">system</span>
-
+<span></span><span class="sd">"""</span>
+<span class="sd">La clase BajaAlumno es una permite dar de baja a un alumno de la base de datos.</span>
+<span class="sd">Borrará todos sus registros de notas al ser eliminado.</span>
+<span class="sd">"""</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">MySQL</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
 
 <div class="viewcode-block" id="ejecutarBaja">
 <a class="viewcode-back" href="../api/BajaAlumno.html#BajaAlumno.ejecutarBaja">[documentos]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">ejecutarBaja</span><span class="p">():</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    El método :meth:`ejecutarBaja`, pedirá los datos del alumno(Nombre, Apellido, correo, Curso),</span>
+<span class="sd">    buscará las notas del alumno y borrará todos los registros asociados al alumno además de al mimso</span>
+<span class="sd">    """</span>
     <span class="nb">print</span><span class="p">(</span><span class="s2">"Este es el listado de clases disponibles:"</span><span class="p">)</span>
-    <span class="n">consultaTotal</span><span class="p">(</span><span class="n">conexionDB</span><span class="p">(),</span> <span class="s2">"SELECT * FROM cursos"</span><span class="p">)</span>
+    <span class="n">consultaTotal</span><span class="p">(</span><span class="n">conexionDB</span><span class="p">(),</span> <span class="s2">"SELECT * FROM cursos"</span><span class="p">,</span><span class="kc">True</span><span class="p">)</span>
     <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
         <span class="c1">#No saldrá del bucle hasta que el ID del curso no sea válido</span>
         <span class="k">try</span><span class="p">:</span>
@@ -87,7 +93,7 @@
                 <span class="nb">print</span><span class="p">(</span><span class="s2">"El id debe tener un valor entero entre el 1 y el 6"</span><span class="p">)</span>
             <span class="k">else</span><span class="p">:</span>
                 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Este es el listado de alumnos del curso </span><span class="si">{</span><span class="n">curso</span><span class="si">}</span><span class="s2">:"</span><span class="p">)</span>
-                <span class="n">filas</span> <span class="o">=</span> <span class="n">consultaTotal</span><span class="p">(</span><span class="n">conexionDB</span><span class="p">(),</span> <span class="sa">f</span><span class="s2">"SELECT * FROM alumnos where Curso = </span><span class="si">{</span><span class="n">curso</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+                <span class="n">filas</span> <span class="o">=</span> <span class="n">consultaTotal</span><span class="p">(</span><span class="n">conexionDB</span><span class="p">(),</span> <span class="sa">f</span><span class="s2">"SELECT * FROM alumnos where Curso = </span><span class="si">{</span><span class="n">curso</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span><span class="kc">True</span><span class="p">)</span>
                 <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">filas</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span>
                     <span class="k">break</span>
         <span class="k">except</span> <span class="ne">ValueError</span><span class="p">:</span>
@@ -96,9 +102,9 @@
     <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
         <span class="k">try</span><span class="p">:</span>
           <span class="n">IdAlumno</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="nb">input</span><span class="p">(</span><span class="s2">"Introduce el id del alumno:"</span><span class="p">))</span>
-          <span class="n">alumno</span> <span class="o">=</span> <span class="n">consultaSingular</span><span class="p">(</span><span class="n">conexionDB</span><span class="p">(),</span> <span class="sa">f</span><span class="s2">"SELECT * FROM alumnos WHERE ID = </span><span class="si">{</span><span class="n">IdAlumno</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+          <span class="n">alumno</span> <span class="o">=</span> <span class="n">consultaSingular</span><span class="p">(</span><span class="n">conexionDB</span><span class="p">(),</span> <span class="sa">f</span><span class="s2">"SELECT * FROM alumnos WHERE ID = </span><span class="si">{</span><span class="n">IdAlumno</span><span class="si">}</span><span class="s2"> AND Curso = </span><span class="si">{</span><span class="n">curso</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
           <span class="k">if</span> <span class="n">alumno</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-              <span class="nb">print</span><span class="p">(</span><span class="s2">"El alumno seleccionado no existe"</span><span class="p">)</span>
+              <span class="nb">print</span><span class="p">(</span><span class="s2">"El alumno seleccionado no existe en este curso"</span><span class="p">)</span>
           <span class="k">else</span><span class="p">:</span>
               <span class="n">opcion</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">"¿Estás seguro? (y/n):"</span><span class="p">)</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
               <span class="k">match</span> <span class="n">opcion</span><span class="p">:</span>

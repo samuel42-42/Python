@@ -1,13 +1,20 @@
-from AltaAlumno import ejecutarAlta
-from BajaAlumno import ejecutarBaja
-
 """
 Esta clase no cuenta con conexión a base de datos,
 solo desvía a las otras clases que sí conectan con BBDD
-mediante la selección de opciones
+mediante la selección de opciones.
+
+Se podría considerar a InsitutoDB como un main que ejecuta los métodos
+de las demás clases.
 """
 
+from AltaAlumno import ejecutarAlta
+from BajaAlumno import ejecutarBaja
+from ModificarNotas import ejecutarModificacion
+from MostrarNotas import mostrar
+
+
 def menu():
+    """El menú que maneja los demás módulos de la práctica"""
     while True:
         print("Menú")
         print("1-Dar de alta un alumno")
@@ -22,9 +29,9 @@ def menu():
             case "2":
                 ejecutarBaja()
             case "3":
-                print("Placeholder")
+                ejecutarModificacion()
             case "4":
-                print("Placeholder")
+                mostrar()
             case "":
                 break
             case _:

@@ -70,7 +70,12 @@
            <div itemprop="articleBody">
              
   <h1>Código fuente para MySQL</h1><div class="highlight"><pre>
-<span></span><span class="kn">import</span><span class="w"> </span><span class="nn">mysql.connector</span>
+<span></span><span class="sd">"""</span>
+<span class="sd">La clase MySQL es una clase auxiliar que realiza</span>
+<span class="sd">las consultas, DML, y conexiones de MySQL.</span>
+<span class="sd">"""</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">mysql.connector</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">mysql.connector.errors</span><span class="w"> </span><span class="kn">import</span> <span class="n">Error</span>
 
 
@@ -78,8 +83,8 @@
 <a class="viewcode-back" href="../api/MySQL.html#MySQL.conexionDB">[documentos]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">conexionDB</span><span class="p">():</span>
 <span class="w">    </span><span class="sd">"""</span>
-<span class="sd">    El método conexionDB abre la conexión con la DB, pero nunca la cierra,</span>
-<span class="sd">    de eso se encargan los métodos que usan la conexión.</span>
+<span class="sd">    El método conexionDB abre la conexión con la DB.</span>
+<span class="sd">    Las conexiones nunca se cierran desde este método.</span>
 <span class="sd">    """</span>
     <span class="k">try</span><span class="p">:</span>
         <span class="n">conexion</span> <span class="o">=</span> <span class="n">mysql</span><span class="o">.</span><span class="n">connector</span><span class="o">.</span><span class="n">connect</span><span class="p">(</span><span class="n">host</span><span class="o">=</span><span class="s2">"localhost"</span><span class="p">,</span>
@@ -100,8 +105,11 @@
 <span class="k">def</span><span class="w"> </span><span class="nf">consultaSingular</span><span class="p">(</span><span class="n">conexion</span><span class="p">,</span> <span class="n">consulta</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    El método consultaSingular es para las consultas de un único resultado,</span>
-<span class="sd">    es casi idéntico al método consultaTotal, pero se hace para facilitar el entendimiento</span>
-<span class="sd">    del programa en las clases que usen los métodos de consultas</span>
+<span class="sd">    es casi idéntico al método :meth:`MySQL.consultaTotal`, pero se hace para facilitar el entendimiento</span>
+<span class="sd">    del programa en las clases que usen los métodos de consultas.</span>
+
+<span class="sd">    :param conexion: Conexión con la base de datos</span>
+<span class="sd">    :param consulta: El query SQL a ejecutar para realizar la consulta</span>
 <span class="sd">    """</span>
     <span class="k">global</span> <span class="n">cursor</span>
     <span class="k">try</span><span class="p">:</span>
@@ -126,10 +134,13 @@
 
 <div class="viewcode-block" id="consultaTotal">
 <a class="viewcode-back" href="../api/MySQL.html#MySQL.consultaTotal">[documentos]</a>
-<span class="k">def</span><span class="w"> </span><span class="nf">consultaTotal</span><span class="p">(</span><span class="n">conexion</span><span class="p">,</span><span class="n">consulta</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">consultaTotal</span><span class="p">(</span><span class="n">conexion</span><span class="p">,</span><span class="n">consulta</span><span class="p">,</span> <span class="n">mostrar</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    El método consultaTotal es para las consultas de múltiples resultados,</span>
-<span class="sd">    comparte muchas similitudes con el método consultaSingular.</span>
+<span class="sd">    comparte muchas similitudes con el método :meth:`MySQL.consultaSingular`.</span>
+
+<span class="sd">    :param conexion: Conexión con la base de datos</span>
+<span class="sd">    :param consulta: El query SQL a ejecutar para realizar la consulta</span>
 <span class="sd">    """</span>
     <span class="k">global</span> <span class="n">cursor</span>
     <span class="k">try</span><span class="p">:</span>
@@ -139,14 +150,15 @@
             <span class="n">cursor</span> <span class="o">=</span> <span class="n">conexion</span><span class="o">.</span><span class="n">cursor</span><span class="p">()</span>
             <span class="n">cursor</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="n">consulta</span><span class="p">)</span>
             <span class="n">filas</span> <span class="o">=</span> <span class="n">cursor</span><span class="o">.</span><span class="n">fetchall</span><span class="p">()</span>
-            <span class="k">for</span> <span class="n">fila</span> <span class="ow">in</span> <span class="n">filas</span><span class="p">:</span>
-                <span class="nb">print</span><span class="p">(</span><span class="n">fila</span><span class="p">)</span>
-                <span class="n">count</span> <span class="o">=</span> <span class="n">count</span> <span class="o">+</span> <span class="mi">1</span>
-                <span class="n">resultados</span> <span class="o">=</span> <span class="kc">True</span>
-            <span class="k">if</span> <span class="n">resultados</span> <span class="ow">is</span> <span class="kc">False</span><span class="p">:</span>
-                <span class="nb">print</span><span class="p">(</span><span class="s2">"Sin resultados."</span><span class="p">)</span>
-            <span class="k">else</span><span class="p">:</span>
-                <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">count</span><span class="si">}</span><span class="s2"> resultados."</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">mostrar</span> <span class="ow">is</span> <span class="kc">True</span><span class="p">:</span>
+                <span class="k">for</span> <span class="n">fila</span> <span class="ow">in</span> <span class="n">filas</span><span class="p">:</span>
+                    <span class="nb">print</span><span class="p">(</span><span class="n">fila</span><span class="p">)</span>
+                    <span class="n">count</span> <span class="o">=</span> <span class="n">count</span> <span class="o">+</span> <span class="mi">1</span>
+                    <span class="n">resultados</span> <span class="o">=</span> <span class="kc">True</span>
+                <span class="k">if</span> <span class="n">resultados</span> <span class="ow">is</span> <span class="kc">False</span><span class="p">:</span>
+                    <span class="nb">print</span><span class="p">(</span><span class="s2">"Sin resultados."</span><span class="p">)</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">count</span><span class="si">}</span><span class="s2"> resultados."</span><span class="p">)</span>
             <span class="k">return</span> <span class="n">filas</span>
     <span class="k">except</span> <span class="n">Error</span> <span class="k">as</span> <span class="n">problemaConsulta</span><span class="p">:</span>
         <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Error </span><span class="si">{</span><span class="n">problemaConsulta</span><span class="o">.</span><span class="n">errno</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">problemaConsulta</span><span class="o">.</span><span class="n">msg</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
@@ -169,7 +181,7 @@
 <span class="sd">    Inicia una transacción para hacer el DML seguro, si sucede algún problema antes de hacer commit,</span>
 <span class="sd">    se cancelará la transacción, se hará rollback y no se realizará ningún cambio en la BBDD.</span>
 
-<span class="sd">    :param conexion: Conexion con la base de datos.</span>
+<span class="sd">    :param conexion: Conexión con la base de datos.</span>
 <span class="sd">    :param sql: Sentencia DML.</span>
 <span class="sd">    :param parametros: Parámetros que requiera la sentencia DML.</span>
 <span class="sd">    :param tipo: Tipo de sentencia DML (INSERT, UPDATE, DELETE)</span>

@@ -70,18 +70,25 @@
            <div itemprop="articleBody">
              
   <h1>Código fuente para InstitutoDB</h1><div class="highlight"><pre>
-<span></span><span class="kn">from</span><span class="w"> </span><span class="nn">AltaAlumno</span><span class="w"> </span><span class="kn">import</span> <span class="n">ejecutarAlta</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">BajaAlumno</span><span class="w"> </span><span class="kn">import</span> <span class="n">ejecutarBaja</span>
-
-<span class="sd">"""</span>
+<span></span><span class="sd">"""</span>
 <span class="sd">Esta clase no cuenta con conexión a base de datos,</span>
 <span class="sd">solo desvía a las otras clases que sí conectan con BBDD</span>
-<span class="sd">mediante la selección de opciones</span>
+<span class="sd">mediante la selección de opciones.</span>
+
+<span class="sd">Se podría considerar a InsitutoDB como un main que ejecuta los métodos</span>
+<span class="sd">de las demás clases.</span>
 <span class="sd">"""</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">AltaAlumno</span><span class="w"> </span><span class="kn">import</span> <span class="n">ejecutarAlta</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">BajaAlumno</span><span class="w"> </span><span class="kn">import</span> <span class="n">ejecutarBaja</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ModificarNotas</span><span class="w"> </span><span class="kn">import</span> <span class="n">ejecutarModificacion</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">MostrarNotas</span><span class="w"> </span><span class="kn">import</span> <span class="n">mostrar</span>
+
 
 <div class="viewcode-block" id="menu">
 <a class="viewcode-back" href="../api/InstitutoDB.html#InstitutoDB.menu">[documentos]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">menu</span><span class="p">():</span>
+<span class="w">    </span><span class="sd">"""El menú que maneja los demás módulos de la práctica"""</span>
     <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
         <span class="nb">print</span><span class="p">(</span><span class="s2">"Menú"</span><span class="p">)</span>
         <span class="nb">print</span><span class="p">(</span><span class="s2">"1-Dar de alta un alumno"</span><span class="p">)</span>
@@ -96,9 +103,9 @@
             <span class="k">case</span> <span class="s2">"2"</span><span class="p">:</span>
                 <span class="n">ejecutarBaja</span><span class="p">()</span>
             <span class="k">case</span> <span class="s2">"3"</span><span class="p">:</span>
-                <span class="nb">print</span><span class="p">(</span><span class="s2">"Placeholder"</span><span class="p">)</span>
+                <span class="n">ejecutarModificacion</span><span class="p">()</span>
             <span class="k">case</span> <span class="s2">"4"</span><span class="p">:</span>
-                <span class="nb">print</span><span class="p">(</span><span class="s2">"Placeholder"</span><span class="p">)</span>
+                <span class="n">mostrar</span><span class="p">()</span>
             <span class="k">case</span> <span class="s2">""</span><span class="p">:</span>
                 <span class="k">break</span>
             <span class="k">case</span><span class="w"> </span><span class="k">_</span><span class="p">:</span>

@@ -1,3 +1,5 @@
+DROP DATABASE IF EXISTS instituto;
+
 CREATE DATABASE IF NOT EXISTS instituto
 DEFAULT CHARACTER SET utf8mb4
 COLLATE utf8mb4_unicode_ci;
@@ -136,3 +138,5 @@ CREATE TABLE notas (
     id_curso INT DEFAULT NULL,
     PRIMARY KEY (ID_Alumno, ID_Modulo)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+INSERT INTO notas (ID_Alumno, ID_Modulo, Nota, id_curso) SELECT alumnos.ID, modulos.ID, 0.00, 2 FROM alumnos CROSS JOIN modulos WHERE alumnos.ID BETWEEN 1 AND 14 AND modulos.ID IN (179, 316, 486, 488, 489, 490, 491, 1665, 1708, 1710);
