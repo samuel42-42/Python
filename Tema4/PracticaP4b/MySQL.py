@@ -41,6 +41,7 @@ def consultaSingular(conexion, consulta):
             cursor = conexion.cursor()
             cursor.execute(consulta)
             fila = cursor.fetchone()
+            #Se indica que no se muestran resultados y no se devuelve la fila
             if fila is None:
                 print("Sin resultados")
             else:

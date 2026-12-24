@@ -86,7 +86,7 @@ def ejecutarModificacion():
         else:
             print(f"Esta es la nota actual del módulo '{consulta[2]}': {nota[2]}")
 
-        #Aplicación de la nueva nota
+        #Modificación de la nota
         while True:
             try:
                 notaAplicar = float(input("Introduce la nueva nota del alumno:"))
@@ -96,7 +96,7 @@ def ejecutarModificacion():
                     break
             except ValueError:
                 print("La nota debe ser un número")
-        #Todos los parámetros son ints, 1 una nota y 3 ID (alumno, módulo, curso)
+        #Todos los parámetros son ints, una nota y 3 IDs (alumno, módulo, curso)
         exito = DMLFila(conexionDB(),f"UPDATE notas SET Nota = %s WHERE ID_Alumno = %s AND ID_Modulo = %s AND id_curso = %s;",
                 (notaAplicar,alumno,modulo,curso),"UPDATE")
         if exito is True:

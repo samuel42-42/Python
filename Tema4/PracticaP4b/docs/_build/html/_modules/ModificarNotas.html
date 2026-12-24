@@ -160,7 +160,7 @@
         <span class="k">else</span><span class="p">:</span>
             <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Esta es la nota actual del módulo '</span><span class="si">{</span><span class="n">consulta</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="si">}</span><span class="s2">': </span><span class="si">{</span><span class="n">nota</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
-        <span class="c1">#Aplicación de la nueva nota</span>
+        <span class="c1">#Modificación de la nota</span>
         <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
             <span class="k">try</span><span class="p">:</span>
                 <span class="n">notaAplicar</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="nb">input</span><span class="p">(</span><span class="s2">"Introduce la nueva nota del alumno:"</span><span class="p">))</span>
@@ -170,7 +170,7 @@
                     <span class="k">break</span>
             <span class="k">except</span> <span class="ne">ValueError</span><span class="p">:</span>
                 <span class="nb">print</span><span class="p">(</span><span class="s2">"La nota debe ser un número"</span><span class="p">)</span>
-        <span class="c1">#Todos los parámetros son ints, 1 una nota y 3 ID (alumno, módulo, curso)</span>
+        <span class="c1">#Todos los parámetros son ints, una nota y 3 IDs (alumno, módulo, curso)</span>
         <span class="n">exito</span> <span class="o">=</span> <span class="n">DMLFila</span><span class="p">(</span><span class="n">conexionDB</span><span class="p">(),</span><span class="sa">f</span><span class="s2">"UPDATE notas SET Nota = %s WHERE ID_Alumno = %s AND ID_Modulo = %s AND id_curso = %s;"</span><span class="p">,</span>
                 <span class="p">(</span><span class="n">notaAplicar</span><span class="p">,</span><span class="n">alumno</span><span class="p">,</span><span class="n">modulo</span><span class="p">,</span><span class="n">curso</span><span class="p">),</span><span class="s2">"UPDATE"</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">exito</span> <span class="ow">is</span> <span class="kc">True</span><span class="p">:</span>

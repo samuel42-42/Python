@@ -6,7 +6,7 @@ from MySQL import *
 
 def ejecutarBaja():
     """
-    El método :meth:`ejecutarBaja`, pedirá los datos del alumno(Nombre, Apellido, correo, Curso),
+    El método :meth:`ejecutarBaja`, pedirá los datos del alumno(IDAlumno, Curso),
     buscará las notas del alumno y borrará todos los registros asociados al alumno además de al mimso
     """
     print("Este es el listado de clases disponibles:")

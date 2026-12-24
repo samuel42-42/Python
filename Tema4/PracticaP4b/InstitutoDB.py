@@ -14,7 +14,9 @@ from MostrarNotas import mostrar
 
 
 def menu():
-    """El menú que maneja los demás módulos de la práctica"""
+    """
+    El menú que maneja los demás módulos de la práctica
+    """
     while True:
         print("Menú")
         print("1-Dar de alta un alumno")
@@ -36,4 +38,5 @@ def menu():
                 break
             case _:
                 print("La opción de menú no es válida")
-menu()
+if __name__ == "__main__":
+    menu()

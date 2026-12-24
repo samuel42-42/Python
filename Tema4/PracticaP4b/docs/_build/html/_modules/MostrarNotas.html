@@ -71,7 +71,7 @@
              
   <h1>Código fuente para MostrarNotas</h1><div class="highlight"><pre>
 <span></span><span class="sd">"""</span>
-<span class="sd">La clase mostrar notas muestra las notas de todos los módulos de los alumnos de una clase determinada,</span>
+<span class="sd">La clase MostrarNotas muestra las notas de todos los módulos de los alumnos de una clase determinada,</span>
 <span class="sd">su formato se asemeja al formato de tablas MySQL.</span>
 
 <span class="sd">Ejemplo de muestra:</span>
@@ -107,6 +107,7 @@
     <span class="n">modulos</span> <span class="o">=</span> <span class="n">consultaTotal</span><span class="p">(</span><span class="n">conexionDB</span><span class="p">(),</span><span class="sa">f</span><span class="s2">"SELECT * FROM modulos WHERE id_curso = </span><span class="si">{</span><span class="n">curso</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span><span class="kc">False</span><span class="p">)</span>
     <span class="n">alumnos</span> <span class="o">=</span> <span class="n">consultaTotal</span><span class="p">(</span><span class="n">conexionDB</span><span class="p">(),</span><span class="sa">f</span><span class="s2">"SELECT * FROM alumnos WHERE Curso = </span><span class="si">{</span><span class="n">curso</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span><span class="kc">False</span><span class="p">)</span>
 
+    <span class="c1">#Formateo de las cabeceras de la tabla</span>
     <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="s2">"+"</span><span class="si">:</span><span class="s2">-&lt;9</span><span class="si">}{</span><span class="s2">"+"</span><span class="si">:</span><span class="s2">-&lt;21</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s2">""</span><span class="p">)</span>
     <span class="k">for</span> <span class="n">modulo</span> <span class="ow">in</span> <span class="n">modulos</span><span class="p">:</span>
         <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="s2">"+"</span><span class="si">:</span><span class="s2">-&lt;7</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s2">""</span><span class="p">)</span>
@@ -120,6 +121,8 @@
     <span class="k">for</span> <span class="n">modulo</span> <span class="ow">in</span> <span class="n">modulos</span><span class="p">:</span>
         <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="s2">"+"</span><span class="si">:</span><span class="s2">-&lt;7</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s2">""</span><span class="p">)</span>
     <span class="nb">print</span><span class="p">(</span><span class="s2">"+"</span><span class="p">)</span>
+
+    <span class="c1">#Muestreo de los resultados obtenidos de la consulta con formato</span>
     <span class="k">for</span> <span class="n">alumno</span> <span class="ow">in</span> <span class="n">alumnos</span><span class="p">:</span>
         <span class="n">notas</span> <span class="o">=</span> <span class="n">consultaTotal</span><span class="p">(</span><span class="n">conexionDB</span><span class="p">(),</span> <span class="sa">f</span><span class="s2">"SELECT * FROM notas WHERE ID_Alumno = </span><span class="si">{</span><span class="n">alumno</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s2"> and id_curso = </span><span class="si">{</span><span class="n">curso</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="kc">False</span><span class="p">)</span>
         <span class="n">nombre</span> <span class="o">=</span> <span class="n">alumno</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="s2">" "</span> <span class="o">+</span> <span class="n">alumno</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span>

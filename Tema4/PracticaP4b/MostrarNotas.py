@@ -1,5 +1,5 @@
 """
-La clase mostrar notas muestra las notas de todos los módulos de los alumnos de una clase determinada,
+La clase MostrarNotas muestra las notas de todos los módulos de los alumnos de una clase determinada,
 su formato se asemeja al formato de tablas MySQL.
 
 Ejemplo de muestra:
@@ -33,6 +33,7 @@ def mostrar():
     modulos = consultaTotal(conexionDB(),f"SELECT * FROM modulos WHERE id_curso = {curso}",False)
     alumnos = consultaTotal(conexionDB(),f"SELECT * FROM alumnos WHERE Curso = {curso}",False)
 
+    #Formateo de las cabeceras de la tabla
     print(f"{"+":-<9}{"+":-<21}", end="")
     for modulo in modulos:
         print(f"{"+":-<7}", end="")
@@ -46,6 +47,8 @@ def mostrar():
     for modulo in modulos:
         print(f"{"+":-<7}", end="")
     print("+")
+
+    #Muestreo de los resultados obtenidos de la consulta con formato
     for alumno in alumnos:
         notas = consultaTotal(conexionDB(), f"SELECT * FROM notas WHERE ID_Alumno = {alumno[0]} and id_curso = {curso}", False)
         nombre = alumno[1] + " " + alumno[2]
